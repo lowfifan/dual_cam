@@ -1,0 +1,9 @@
+[submodule "shared_ip"]
+	path = shared_ip
+	url = ../shared_ip
+[submodule "fpga_archive"]
+	path = fpga_archive
+	url = ../fpga_archive
+[submodule "sensor_driver"]
+	path = sensor_driver
+	url = ../sensor_driver

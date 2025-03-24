@@ -23,8 +23,8 @@ class vivado_tcl:
         path_dir["root_path"] = os.path.abspath(os.path.join(path_dir["current_path"], os.pardir))
         path_dir["output_path"] = os.path.join(path_dir["root_path"], "output")
 
-        if not os.path.exists(self.path_dir['output_path']):
-            os.makedirs(self.path_dir['output_path'])
+        if not os.path.exists(path_dir['output_path']):
+            os.makedirs(path_dir['output_path'])
 
         return path_dir
     
@@ -62,8 +62,8 @@ class vivado_tcl:
         constraints = " ".join(self.filesets["constraints"])
         cmd = f"""
 create_project {self.project_name} {os.path.join(self.path_dir['output_path'], 'temp', self.project_name)} -part {self.device_part} -force
-import_files -force -fileset sources_1 -norecurse {{{hdl_sources}}} 
-import_files -force -fileset constrs_1 -norecurse {{{constraints}}} 
+add_files -force -fileset sources_1 -norecurse {{{hdl_sources}}} 
+add_files -force -fileset constrs_1 -norecurse {{{constraints}}} 
 set_property top_file {self.top} [current_fileset] 
 set_property top {''.join(self.top.split('.')[:-1])} [current_fileset]
 update_compile_order -fileset sources_1
